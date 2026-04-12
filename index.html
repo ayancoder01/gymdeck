@@ -9,6 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="favicon.png">
+    
+    <!-- GSAP for High-Octane Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 <body>
     <header class="navbar" id="main-nav">
@@ -21,18 +25,17 @@
             <!-- Center links -->
             <nav id="main-menu">
                 <ul class="nav-links">
-                    <li><a href="#zones" class="nav-link">Zones</a></li>
-                    <li><a href="#gauntlet" class="nav-link">Gauntlet</a></li>
-                    <li><a href="#vault" class="nav-link">Vault</a></li>
+                    <li><a href="#results" class="nav-link">Results</a></li>
+                    <li><a href="#memberships" class="nav-link">Memberships</a></li>
                     <li><a href="#coaches" class="nav-link">Coaches</a></li>
-                    <li><a href="#memberships" class="nav-link">Join</a></li>
+                    <li><a href="#benefits" class="nav-link">Benefits</a></li>
                 </ul>
             </nav>
 
             <!-- Right actions -->
             <div class="nav-actions">
                 <button class="btn-login" id="btn-open-login">Login</button>
-                <button class="btn-join btn-modal">Join Now</button>
+                <button class="btn-join btn-modal">Start Training</button>
             </div>
 
             <!-- Hamburger -->
@@ -47,241 +50,132 @@
     <main id="home" class="hero-brutal">
         <!-- Animated background particles -->
         <div class="hero-particles" id="hero-particles"></div>
-        <div class="hero-bg reveal">
+        <div class="hero-bg">
             <img src="hero-dark.png" alt="Hardcore weightlifting in dark gym" class="dimmed-img">
             <div class="hero-overlay"></div>
         </div>
-        <div class="hero-content reveal reveal-up">
-            <h1 class="massive-heading">UNLEASH<br><span class="text-volt">POWER</span></h1>
-            <p class="hero-sub">Elite strength facility. No excuses. Just iron.</p>
-            <div class="hero-cta-wrapper">
-                <button class="btn-primary btn-modal">Explore Facility</button>
+        <div class="hero-content">
+            <h1 class="massive-heading">TRANSFORM YOUR <span class="text-crimson">BODY</span></h1>
+            <h2 class="hero-second-line">BUILD <span class="text-volt">POWER</span></h2>
+            <p class="hero-sub mt-2">Elite training. Real results. No excuses.</p>
+            <div class="hero-cta-wrapper mt-4">
+                <button class="btn-primary btn-modal">Start Training →</button>
+                <button class="btn-black btn-outline ml-2" onclick="document.getElementById('memberships').scrollIntoView()">View Plans</button>
+            </div>
+            <div class="hero-proof reveal reveal-up">
+                <span>🔥 1200+ Transformations</span>
+                <span>⭐ 4.9 Rating</span>
+                <span>🏆 Trusted for 9 years</span>
             </div>
         </div>
     </main>
 
-    <section id="philosophy" class="section dark-section section-border-top">
-        <div class="container container-md">
-            <div class="flex-box reveal reveal-left">
-                <div class="flex-left">
-                    <h2 class="section-title">The Iron<br>Philosophy</h2>
-                </div>
-                <div class="flex-right border-left">
-                    <p class="body-text">
-                        We don't do comfort. We focus entirely on progressive overload, explosive power, and sheer grit. This is a sanctuary for the dedicated. Break your limits and forge the strongest version of yourself.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW: Gym Stats Counter -->
-    <section id="stats" class="section stats-section">
-        <div class="container">
-            <div class="stats-grid reveal reveal-up">
-                <div class="stat-item">
-                    <div class="stat-number" data-target="1200">0</div>
-                    <div class="stat-label">Active Members</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="18">0</div>
-                    <div class="stat-label">Elite Coaches</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="24">0</div>
-                    <div class="stat-label">Hours Open Daily</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="9">0</div>
-                    <div class="stat-label">Years Iron-Forged</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="zones" class="section black-section section-border-top">
-        <div class="container">
-            <div class="section-title-wrap reveal reveal-up">
-                <h2 class="section-title text-center text-volt">Training Zones</h2>
-            </div>
-            <div class="grid-blocks reveal reveal-up">
-                <div class="block-card">
-                    <div class="block-number">01</div>
-                    <h3 class="block-title">Powerlifting Pit</h3>
-                    <p class="block-desc">Calibrated plates, competition benches, and monoliths. Maximum load.</p>
-                </div>
-                <div class="block-card">
-                    <div class="block-number">02</div>
-                    <h3 class="block-title">Conditioning Turf</h3>
-                    <p class="block-desc">Sleds, battle ropes, and heavy bags for explosive anaerobic thresholds.</p>
-                </div>
-                <div class="block-card">
-                    <div class="block-number">03</div>
-                    <h3 class="block-title">Olympic Platforms</h3>
-                    <p class="block-desc">Reinforced dropping zones with premium bumper plates for snatch & clean.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="gauntlet" class="section dark-section section-border-top">
-        <div class="container container-md reveal reveal-up">
-            <div class="schedule-head">
-                <h2 class="section-title">The Gauntlet</h2>
-                <span class="badge">Advanced Only</span>
-            </div>
-            <p class="body-text mb-4">High-intensity group sessions designed to break you down and build you up.</p>
-            <ul class="brutal-list">
-                <li class="brutal-item bookable-class">
-                    <div class="time-col">05:00 AM</div>
-                    <div class="name-col">Savage Sleds & Sprints</div>
-                    <div class="coach-col">Coach Jax</div>
-                    <button class="btn-black btn-sm btn-book" data-class="Savage Sleds & Sprints">Book</button>
-                </li>
-                <li class="brutal-item bookable-class">
-                    <div class="time-col">12:00 PM</div>
-                    <div class="name-col">Powerbuilding Protocol</div>
-                    <div class="coach-col">Coach Sarah</div>
-                    <button class="btn-black btn-sm btn-book" data-class="Powerbuilding Protocol">Book</button>
-                </li>
-                <li class="brutal-item bookable-class">
-                    <div class="time-col">06:00 PM</div>
-                    <div class="name-col">Max Effort Lower</div>
-                    <div class="coach-col">Coach Titan</div>
-                    <button class="btn-black btn-sm btn-book" data-class="Max Effort Lower">Book</button>
-                </li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- NEW: Challenge of the Week -->
-    <section id="challenge" class="section dark-section section-border-top">
-        <div class="container container-md reveal reveal-up">
-            <div class="challenge-inner">
-                <div class="challenge-meta">
-                    <span class="badge">Weekly Drop</span>
-                    <h2 class="section-title mt-2">Challenge of<br>the Week</h2>
-                </div>
-                <div class="challenge-content">
-                    <p class="challenge-desc">100 pull-ups. 100 push-ups. 100 squats. Complete in as few sets as possible. Log your time below and compete on the board.</p>
-                    <div class="challenge-stats">
-                        <div class="ch-stat">
-                            <span class="ch-stat-val text-volt" id="top-time">4:47</span>
-                            <span class="ch-stat-label">Current Record</span>
-                        </div>
-                        <div class="ch-stat">
-                            <span class="ch-stat-val text-volt">312</span>
-                            <span class="ch-stat-label">Attempts This Week</span>
-                        </div>
-                    </div>
-                    <form id="challenge-form" class="challenge-form">
-                        <input type="text" id="challenge-time" placeholder="Your time (e.g. 12:34)" class="challenge-input">
-                        <button type="submit" class="btn-primary challenge-btn">Submit</button>
-                    </form>
-                    <div id="challenge-success" class="challenge-success hidden">⚡ TIME SUBMITTED. YOU'RE ON THE BOARD.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW FEATURE: The Vault (Video Library) -->
-    <section id="vault" class="section black-section section-border-top">
-        <div class="container reveal reveal-up">
-            <div class="section-title-wrap">
-                <h2 class="section-title text-center text-volt">The Vault</h2>
-            </div>
-            <p class="text-center body-text mb-4">Master the movement. Video breakdowns of the main compound lifts.</p>
-            
-            <div class="video-grid mt-4">
-                <div class="video-card" data-video="The Squat">
-                    <div class="video-thumb">
-                        <span class="play-icon">▶</span>
-                    </div>
-                    <h3 class="product-title mt-2">The Squat</h3>
-                </div>
-                <div class="video-card" data-video="The Bench Press">
-                    <div class="video-thumb">
-                        <span class="play-icon">▶</span>
-                    </div>
-                    <h3 class="product-title mt-2">The Bench Press</h3>
-                </div>
-                <div class="video-card" data-video="The Deadlift">
-                    <div class="video-thumb">
-                        <span class="play-icon">▶</span>
-                    </div>
-                    <h3 class="product-title mt-2">The Deadlift</h3>
-                </div>
-                <div class="video-card" data-video="The Overhead Press">
-                    <div class="video-thumb">
-                        <span class="play-icon">▶</span>
-                    </div>
-                    <h3 class="product-title mt-2">The Overhead Press</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW FEATURE: The Armory (Gear & Apparel) -->
-    <section id="armory" class="section dark-section section-border-top">
+    <!-- 1.5 WHY US (AUTHORITY) -->
+    <section id="why-us" class="section black-section section-border-top">
         <div class="container text-center reveal reveal-up">
             <div class="section-title-wrap">
-                <h2 class="section-title text-volt">The Armory</h2>
+                <h2 class="section-title">WHY <span class="text-volt">GYMDECK?</span></h2>
             </div>
-            <p class="body-text mb-4">Official facility gear. Built to survive.</p>
+            <div class="why-grid">
+                <div class="why-item"><span>✔</span> NO OVERCROWDING</div>
+                <div class="why-item"><span>✔</span> REAL COACHING</div>
+                <div class="why-item"><span>✔</span> STRENGTH-FIRST</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- 2. THE TRANSFORMATION -->
+    <section id="results" class="section black-section section-border-top overflow-hidden">
+        <div class="container">
+            <div class="section-title-wrap reveal reveal-up">
+                <h2 class="section-title text-center">THE <span class="text-crimson">TRANSFORMATION</span></h2>
+                <div class="proof-line mt-2">300+ REAL TRANSFORMATIONS IN LAST 12 MONTHS</div>
+            </div>
             
-            <div class="shop-grid mt-4">
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <div class="product-img-box">
-                        <span class="product-badge">New</span>
-                        <div class="placeholder-img">TEE</div>
+            <div class="transformation-container mt-4 reveal reveal-up">
+                <div class="before-after-slider" id="transform-slider">
+                    <div class="ba-image layer-before">
+                        <img src="hero-warm.png" alt="Before Transformation" class="ba-img">
+                        <span class="ba-label label-before">BEFORE / DAY 1</span>
                     </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Volt 'Unleash' Tee</h3>
-                        <p class="product-price">$35.00</p>
-                        <button class="btn-primary product-btn">Add to Cart</button>
+                    <div class="ba-image layer-after">
+                        <img src="hero-dark.png" alt="After Transformation" class="ba-img">
+                        <span class="ba-label label-after text-volt">AFTER / 6 MONTHS</span>
                     </div>
-                </div>
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <div class="product-img-box">
-                        <div class="placeholder-img dark">BELT</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Heavy Duty Leather Belt</h3>
-                        <p class="product-price">$120.00</p>
-                        <button class="btn-primary product-btn">Add to Cart</button>
+                    <div class="ba-handle">
+                        <div class="handle-line"></div>
+                        <div class="handle-circle">
+                            <span>↔</span>
+                        </div>
                     </div>
                 </div>
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-img-box">
-                        <span class="product-badge sold-out">Sold Out</span>
-                        <div class="placeholder-img">STRAPS</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">Figure 8 Lifting Straps</h3>
-                        <p class="product-price">$25.00</p>
-                        <button class="btn-primary product-btn" disabled style="background:#333; cursor:not-allowed;">Out of Stock</button>
-                    </div>
-                </div>
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <div class="product-img-box">
-                        <div class="placeholder-img dark">HOODIE</div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">GymDeck Pump Cover</h3>
-                        <p class="product-price">$65.00</p>
-                        <button class="btn-primary product-btn">Add to Cart</button>
-                    </div>
+                <div class="transformation-meta mt-4 text-center">
+                    <h3 class="vanguard-name">James K.</h3>
+                    <div class="vanguard-specialty text-crimson">-45LBS / +110LB DEADLIFT</div>
+                    <p class="body-text mt-2 italic">"The Gauntlet protocol changed my life. I didn't think I had this level of power in me."</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="coaches" class="section-full vanguard">
-        <!-- Section Header -->
+    <!-- 3. THE TOLL (PRICING) -->
+    <section id="memberships" class="section dark-section section-border-top">
+        <div class="container">
+            <div class="section-title-wrap reveal reveal-up">
+                <h2 class="section-title text-center">The <span class="text-volt">Toll</span></h2>
+                <p class="pricing-note text-center mt-2">✔ Cancel anytime • ✔ No hidden fees • ✔ Results guaranteed</p>
+            </div>
+            <div class="pricing-grid reveal reveal-up">
+                <div class="pricing-card">
+                    <div class="urgency-tag">Limited Passes</div>
+                    <p class="price-note">Less than ₹35/day</p>
+                    <h3>Base Pass</h3>
+                    <div class="price">₹999<span class="period">/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Full facility access</li>
+                        <li>Chalk & belts provided</li>
+                        <li>No contract</li>
+                        <li>✔ 7-Day Risk-Free Trial</li>
+                    </ul>
+                    <button class="btn-black btn-modal">Start Training</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge-featured">Most Popular</div>
+                    <div class="urgency-tag text-volt">Selling Fast: 8 slots left</div>
+                    <p class="price-note">Less than ₹70/day</p>
+                    <h3>Elite Plan</h3>
+                    <div class="price text-volt">₹1999<span class="period text-white">/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>24/7 Facility access</li>
+                        <li>Locker room & saunas</li>
+                        <li>Programming available</li>
+                        <li>Unlimited classes</li>
+                        <li>✔ 7-Day Risk-Free Trial</li>
+                    </ul>
+                    <button class="btn-primary btn-modal" style="width: 100%;">Start Training</button>
+                    <div class="urgency-sub mt-2 text-crimson">Only 8 spots left this month</div>
+                </div>
+                <div class="pricing-card">
+                    <div class="urgency-tag">Exclusive</div>
+                    <p class="price-note">Premium Priority</p>
+                    <h3>Pro Plan</h3>
+                    <div class="price">₹3999<span class="period">/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>All Elite benefits</li>
+                        <li>Priority booking</li>
+                        <li>1x 1-on-1 session monthly</li>
+                        <li>Nutrition roadmap</li>
+                        <li>✔ 7-Day Risk-Free Trial</li>
+                    </ul>
+                    <button class="btn-black btn-modal">Start Training</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. THE TEAM (COACHES) -->
+    <section id="coaches" class="section-full vanguard section-border-top">
         <div class="vanguard-header container reveal reveal-up">
             <div class="vanguard-header-left">
                 <span class="label-tag">The Team</span>
@@ -293,120 +187,80 @@
                 <p class="body-text">Elite trainers with zero tolerance for mediocrity. Each one carries a specialty that will push you harder than you thought possible.</p>
             </div>
         </div>
-
-        <!-- Coach Rows -->
         <div class="vanguard-list">
-
-            <!-- Coach 1 -->
             <div class="vanguard-row reveal">
                 <div class="vanguard-photo">
                     <img src="coach-jax.jpg" alt="Coach Jax">
-                    <div class="vanguard-photo-overlay">
-                        <span class="coach-index">01</span>
-                    </div>
+                    <div class="vanguard-photo-overlay"><span class="coach-index">01</span></div>
                 </div>
                 <div class="vanguard-info">
                     <div class="vanguard-info-top">
                         <h3 class="vanguard-name">Coach Jax</h3>
                         <span class="vanguard-specialty">Strength &amp; Conditioning</span>
                     </div>
-                    <p class="vanguard-bio">Specializes in explosive athletic power and anaerobic thresholds. Coach Jax builds champions from the ground up — starting with footwork and ending with record totals.</p>
-                    <ul class="vanguard-tags">
-                        <li>Olympic Lifting</li>
-                        <li>Explosive Power</li>
-                        <li>Conditioning</li>
-                    </ul>
+                    <p class="vanguard-bio">Specializes in explosive athletic power and anaerobic thresholds. Coach Jax builds champions from the ground up.</p>
+                    <div class="coach-proof">
+                        <span>🏆 12+ Years Experience</span>
+                        <span>💪 500+ Clients Trained</span>
+                    </div>
                     <a href="#memberships" class="btn-vanguard">Train with Jax</a>
                 </div>
             </div>
-
-            <!-- Coach 2 (reversed) -->
             <div class="vanguard-row vanguard-row--reverse reveal">
                 <div class="vanguard-photo">
                     <img src="coach-sarah.jpg" alt="Coach Sarah">
-                    <div class="vanguard-photo-overlay">
-                        <span class="coach-index">02</span>
-                    </div>
+                    <div class="vanguard-photo-overlay"><span class="coach-index">02</span></div>
                 </div>
                 <div class="vanguard-info">
                     <div class="vanguard-info-top">
                         <h3 class="vanguard-name">Coach Sarah</h3>
                         <span class="vanguard-specialty">Powerlifting Specialist</span>
                     </div>
-                    <p class="vanguard-bio">Elite total builder with a singular focus on squat, bench, and deadlift mechanics. If your technique is broken, she will find it — and fix it.</p>
-                    <ul class="vanguard-tags">
-                        <li>Powerlifting</li>
-                        <li>Mechanics</li>
-                        <li>Programming</li>
-                    </ul>
+                    <p class="vanguard-bio">Elite total builder with a singular focus on squat, bench, and deadlift mechanics.</p>
+                    <div class="coach-proof">
+                        <span>🏆 10+ Years Experience</span>
+                        <span>💪 400+ Clients Trained</span>
+                    </div>
                     <a href="#memberships" class="btn-vanguard">Train with Sarah</a>
                 </div>
             </div>
-
-            <!-- Coach 3 -->
             <div class="vanguard-row reveal">
                 <div class="vanguard-photo">
                     <img src="coach-titan.jpg" alt="Coach Titan">
-                    <div class="vanguard-photo-overlay">
-                        <span class="coach-index">03</span>
-                    </div>
+                    <div class="vanguard-photo-overlay"><span class="coach-index">03</span></div>
                 </div>
                 <div class="vanguard-info">
                     <div class="vanguard-info-top">
                         <h3 class="vanguard-name">Coach Titan</h3>
                         <span class="vanguard-specialty">Strongman / Hypertrophy</span>
                     </div>
-                    <p class="vanguard-bio">Maximum mass and absolute strength. Titan built his body on awkward implements and log presses — now he brings that philosophy to every athlete he touches.</p>
-                    <ul class="vanguard-tags">
-                        <li>Strongman</li>
-                        <li>Hypertrophy</li>
-                        <li>Absolute Strength</li>
-                    </ul>
+                    <p class="vanguard-bio">Maximum mass and absolute strength. Titan built his body on awkward implements and log presses.</p>
+                    <div class="coach-proof">
+                        <span>🏆 15+ Years Experience</span>
+                        <span>💪 600+ Clients Trained</span>
+                    </div>
                     <a href="#memberships" class="btn-vanguard">Train with Titan</a>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <section id="memberships" class="section dark-section">
+    <!-- 5. MEMBER BENEFITS -->
+    <section id="benefits" class="section dark-section section-border-top">
         <div class="container">
-            <div class="section-title-wrap reveal reveal-up">
-                <h2 class="section-title text-center">The Toll</h2>
-            </div>
-            <div class="pricing-grid reveal reveal-up">
-                <div class="pricing-card">
-                    <h3>Drop-In</h3>
-                    <div class="price">$35<span class="period">/day</span></div>
-                    <ul class="pricing-features">
-                        <li>Full facility access</li>
-                        <li>Chalk & belts provided</li>
-                        <li>No contract</li>
-                    </ul>
-                    <button class="btn-black btn-modal">Buy Pass</button>
+            <h2 class="section-title text-center reveal reveal-up">Member <span class="text-volt">Benefits</span></h2>
+            <div class="benefits-grid reveal reveal-up">
+                <div class="benefit-card">
+                    <h3>🏋️ Elite Training Vault</h3>
+                    <p>Exclusive step-by-step breakdowns used by professional lifters to master absolute form.</p>
                 </div>
-                <div class="pricing-card featured border-volt">
-                    <div class="badge-featured">Most Popular</div>
-                    <h3>GymDeck Pass</h3>
-                    <div class="price text-volt">$150<span class="period text-white">/mo</span></div>
-                    <ul class="pricing-features">
-                        <li>24/7 Facility access</li>
-                        <li>Locker room & saunas</li>
-                        <li>Programming available</li>
-                        <li>Month-to-month</li>
-                    </ul>
-                    <button class="btn-primary btn-modal">Commit Now</button>
+                <div class="benefit-card">
+                    <h3>🛒 The Pro Armory</h3>
+                    <p>Premium-grade gear & specialized apparel built to survive maximum resistance.</p>
                 </div>
-                <div class="pricing-card">
-                    <h3>Gauntlet Pass</h3>
-                    <div class="price">$250<span class="period">/mo</span></div>
-                    <ul class="pricing-features">
-                        <li>All Base Pass benefits</li>
-                        <li>Unlimited Gauntlet classes</li>
-                        <li>1x 1-on-1 session monthly</li>
-                        <li>Priority booking</li>
-                    </ul>
-                    <button class="btn-black btn-modal">Join Elite</button>
+                <div class="benefit-card">
+                    <h3>⚡ Weekly Gauntlet</h3>
+                    <p>Compete with the top 1% of members and shatter your perceived anaerobic limits.</p>
                 </div>
             </div>
         </div>
@@ -479,7 +333,7 @@
                         <h2 class="massive-heading text-black">COMMIT.</h2>
                         <p class="footer-sub">Stop waiting. Start lifting. Limited spots available.</p>
                     </div>
-                    <button class="btn-black btn-modal footer-cta-btn">Claim Your Pass</button>
+                    <button class="btn-black btn-modal footer-cta-btn">Start Training</button>
                 </div>
             </div>
         </div>
@@ -529,7 +383,7 @@
                         <h4 class="footer-heading">Stay Iron</h4>
                         <p class="footer-newsletter-desc">Programming drops, challenges, and member-only deals. No noise.</p>
                         <form class="newsletter-form" id="newsletter-form">
-                            <input type="email" placeholder="your@email.com" class="newsletter-input" required>
+                            <input type="email" id="newsletter-email" name="email" placeholder="your@email.com" class="newsletter-input" required autocomplete="email">
                             <button type="submit" class="newsletter-btn">&#8594;</button>
                         </form>
                         <div class="newsletter-success hidden" id="newsletter-success">&#10003; You're in.</div>
@@ -573,7 +427,7 @@
             <form id="book-form" class="brutal-form">
                 <div class="form-group">
                     <label for="book-name">Name</label>
-                    <input type="text" id="book-name" required placeholder="John Doe">
+                    <input type="text" id="book-name" name="name" required placeholder="John Doe" autocomplete="name">
                 </div>
                 <button type="submit" class="btn-primary" style="width: 100%; border:none;">Confirm Booking</button>
             </form>
@@ -589,11 +443,11 @@
             <form id="login-form" class="brutal-form">
                 <div class="form-group">
                     <label for="login-email">Email</label>
-                    <input type="email" id="login-email" required placeholder="iron@example.com">
+                    <input type="email" id="login-email" name="email" required placeholder="iron@example.com" autocomplete="username">
                 </div>
                 <div class="form-group">
                     <label for="login-password">Password</label>
-                    <input type="password" id="login-password" required placeholder="••••••••">
+                    <input type="password" id="login-password" name="password" required placeholder="••••••••" autocomplete="current-password">
                 </div>
                 <button type="submit" class="btn-primary" style="width: 100%; border:none;">Log In</button>
             </form>
@@ -609,15 +463,15 @@
             <form id="join-form" class="brutal-form">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" required placeholder="John Doe">
+                    <input type="text" id="name" name="name" required placeholder="John Doe" autocomplete="name">
                 </div>
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" required placeholder="iron@example.com">
+                    <input type="email" id="email" name="email" required placeholder="iron@example.com" autocomplete="email">
                 </div>
                 <div class="form-group">
                     <label for="goal">Primary Goal</label>
-                    <select id="goal">
+                    <select id="goal" name="goal">
                         <option>Strength & Powerlifting</option>
                         <option>Hypertrophy / Strongman</option>
                         <option>Conditioning / Gauntlet Classes</option>
@@ -626,6 +480,11 @@
                 <button type="submit" class="btn-primary" style="width: 100%; border:none;">Submit Application</button>
             </form>
         </div>
+    </div>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <button class="btn-sticky btn-modal">🔥 Claim Your 3-Day Free Trial</button>
     </div>
 
     <script src="script.js"></script>

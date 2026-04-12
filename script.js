@@ -1,41 +1,175 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. Intersection Observer for Scroll Reveals
-    const revealElements = document.querySelectorAll('.reveal');
+    // GSAP Registration
+    if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+    }
 
-    const revealOptions = {
-        threshold: 0.15, // Trigger when 15% of the element is visible
-        rootMargin: "0px 0px -50px 0px" // Trigger slightly before it hits the true bottom
-    };
-
-    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) {
-                return;
-            } else {
-                entry.target.classList.add('active');
-                // Optional: Stop observing once revealed
-                observer.unobserve(entry.target);
-            }
-        });
-    }, revealOptions);
-
-    revealElements.forEach(el => {
-        revealOnScroll.observe(el);
-    });
-
-    // 2. Dynamic Navbar Background
-    const navbar = document.getElementById('main-nav');
+    // 1. GSAP Scroll Storytelling
     
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(5, 5, 5, 0.98)';
-        } else {
-            navbar.style.background = 'rgba(5, 5, 5, 0.85)';
+    // Hero Zoom-out on scroll
+    gsap.to(".dimmed-img", {
+        scale: 1,
+        filter: "brightness(0.2) contrast(1.1)",
+        scrollTrigger: {
+            trigger: ".hero-brutal",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
         }
     });
 
-    // 2a. Hamburger Menu
+    // Pricing Scale-in
+    gsap.from(".pricing-card", {
+        scale: 0.9,
+        opacity: 0,
+        y: 50,
+        stagger: 0.2,
+        duration: 1,
+        ease: "power4.out",
+        scrollTrigger: {
+            trigger: ".pricing-grid",
+            start: "top 80%"
+        }
+    });
+
+    // 2. Card Tile Micro-interaction (Mouse Move)
+    const cards = document.querySelectorAll('.benefit-card, .pricing-card, .vanguard-row');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+            
+            gsap.to(card, {
+                rotateX: rotateX,
+                rotateY: rotateY,
+                duration: 0.5,
+                ease: "power2.out",
+                transformPerspective: 1000
+            });
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+                rotateX: 0,
+                rotateY: 0,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+    });
+
+    // 3. Transformation Slider - Subtle Auto Move on Scroll
+    const slider = document.getElementById('transform-slider');
+    if (slider) {
+        const afterLayer = slider.querySelector('.layer-after');
+        const handle = slider.querySelector('.ba-handle');
+
+        // Auto move effect
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: slider,
+                start: "top 80%",
+            }
+        });
+
+        // Object to animate
+        let sliderPos = { val: 50 };
+        tl.to(sliderPos, { 
+            val: 30, 
+            duration: 1.2, 
+            ease: "power2.inOut", 
+            onUpdate: () => {
+                handle.style.left = `${sliderPos.val}%`;
+                afterLayer.style.clipPath = `inset(0 ${100 - sliderPos.val}% 0 0)`;
+            }
+        })
+        .to(sliderPos, { 
+            val: 70, 
+            duration: 1.2, 
+            ease: "power2.inOut", 
+            onUpdate: () => {
+                handle.style.left = `${sliderPos.val}%`;
+                afterLayer.style.clipPath = `inset(0 ${100 - sliderPos.val}% 0 0)`;
+            }
+        })
+        .to(sliderPos, { 
+            val: 50, 
+            duration: 1, 
+            ease: "power2.out", 
+            onUpdate: () => {
+                handle.style.left = `${sliderPos.val}%`;
+                afterLayer.style.clipPath = `inset(0 ${100 - sliderPos.val}% 0 0)`;
+            }
+        });
+
+        const updateSlider = (percentStr) => {
+            const p = parseFloat(percentStr);
+            afterLayer.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+        }
+
+        const moveSlider = (e) => {
+            let x;
+            if (e.type === 'touchmove') {
+                x = e.touches[0].clientX - slider.getBoundingClientRect().left;
+            } else {
+                x = e.clientX - slider.getBoundingClientRect().left;
+            }
+            
+            let percent = (x / slider.offsetWidth) * 100;
+            if (percent < 0) percent = 0;
+            if (percent > 100) percent = 100;
+
+            afterLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+            handle.style.left = `${percent}%`;
+        };
+
+        slider.addEventListener('mousemove', moveSlider);
+        slider.addEventListener('touchmove', moveSlider);
+    }
+
+    // 4. Sticky CTA Visibility
+    const stickyCta = document.getElementById('sticky-cta');
+    if (stickyCta) {
+        ScrollTrigger.create({
+            trigger: ".hero-brutal",
+            start: "bottom 20%",
+            onEnter: () => stickyCta.classList.add('visible'),
+            onLeaveBack: () => stickyCta.classList.remove('visible')
+        });
+    }
+
+    // 5. Offer Countdown Timer
+    const timerEl = document.getElementById('offer-timer');
+    if (timerEl) {
+        let hours = 4, mins = 23, secs = 45;
+        setInterval(() => {
+            secs--;
+            if (secs < 0) { secs = 59; mins--; }
+            if (mins < 0) { mins = 59; hours--; }
+            if (hours < 0) { hours = 0; mins = 0; secs = 0; }
+            timerEl.innerText = `${hours}h ${mins}m ${secs}s`;
+        }, 1000);
+    }
+
+    // 6. Dynamic Navbar Background
+    const navbar = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(3, 3, 3, 0.98)';
+        } else {
+            navbar.style.background = 'rgba(3, 3, 3, 0.85)';
+        }
+    });
+
+    // 7. Hamburger Menu
     const hamburgerBtn = document.getElementById('hamburger-btn');
     if (hamburgerBtn) {
         hamburgerBtn.addEventListener('click', () => {
@@ -44,7 +178,6 @@ document.addEventListener('DOMContentLoaded', () => {
             hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
         });
 
-        // Close on any nav link click
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
                 document.body.classList.remove('nav-mobile-open');
@@ -54,77 +187,61 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2b. Newsletter form
-    const newsletterForm = document.getElementById('newsletter-form');
-    if (newsletterForm) {
-        newsletterForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            document.getElementById('newsletter-success').classList.remove('hidden');
-            newsletterForm.style.opacity = '0.4';
-            newsletterForm.style.pointerEvents = 'none';
-        });
-    }
-
-
-    // 3. Join Modal Logic
+    // 8. Join Modal Logic
     const modalOverlay = document.getElementById('modal-overlay');
     const btnCloseModal = document.getElementById('btn-close-modal');
     const modalButtons = document.querySelectorAll('.btn-modal');
     const joinForm = document.getElementById('join-form');
 
-    // Open Modal
-    modalButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault(); // Prevent standard anchor jumping if attached to <a>
-            modalOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    const openModal = (m = modalOverlay) => {
+        m.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+    const closeModal = (m = modalOverlay) => {
+        m.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    };
+
+    modalButtons.forEach(btn => btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal();
+    }));
+
+    if (btnCloseModal) btnCloseModal.addEventListener('click', () => closeModal());
+    
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal(overlay);
         });
     });
 
-    // Close Modal Function
-    const closeModal = () => {
-        modalOverlay.classList.remove('active');
-        document.body.style.overflow = 'auto'; // Restore scrolling
-    };
-
-    // Close via Close Button
-    btnCloseModal.addEventListener('click', closeModal);
-
-    // Close via clicking outside the modal box
-    modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) {
-            closeModal();
-        }
-    });
-
-    // Handle form submission (prevent default refresh for demo)
-    joinForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const btn = joinForm.querySelector('button[type="submit"]');
-        const originalText = btn.innerText;
-        
-        // Mock loading state
-        btn.innerText = 'PROCESSING...';
-        btn.style.backgroundColor = 'white';
-        btn.style.color = 'black';
-
-        setTimeout(() => {
-            btn.innerText = 'APPLICATION RECEIVED.';
-            btn.style.backgroundColor = '#CCFF00'; // Volt
-            btn.style.color = '#050505'; // Pitch black
-            
+    if (joinForm) {
+        joinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = joinForm.querySelector('button[type="submit"]');
+            btn.innerText = 'PROCESSING...';
             setTimeout(() => {
-                closeModal();
-                joinForm.reset();
-                // Reset button state
-                btn.innerText = originalText;
-                btn.style.backgroundColor = '';
-                btn.style.color = '';
-            }, 1500);
-        }, 1000);
-    });
+                btn.innerText = 'ACCESS GRANTED.';
+                btn.style.backgroundColor = '#CCFF00';
+                setTimeout(() => {
+                    closeModal();
+                    joinForm.reset();
+                    btn.innerText = 'Submit Application';
+                }, 1500);
+            }, 1000);
+        });
+    }
 
-    // 4. Hero Particle Generator
+    // 9. Scroll Reveal Logic
+    const revealElements = document.querySelectorAll('.reveal');
+    revealElements.forEach(el => {
+        ScrollTrigger.create({
+            trigger: el,
+            start: "top 85%",
+            onEnter: () => el.classList.add('active'),
+            // onLeaveBack: () => el.classList.remove('active'), // Optional: hide again when scrolling up
+        });
+    });
     const particleContainer = document.getElementById('hero-particles');
     if (particleContainer) {
         const PARTICLE_COUNT = 30;
@@ -135,206 +252,39 @@ document.addEventListener('DOMContentLoaded', () => {
             const left = Math.random() * 100;
             const duration = Math.random() * 10 + 8;
             const delay = Math.random() * 12;
-            p.style.cssText = `
-                width: ${size}px;
-                height: ${size}px;
-                left: ${left}%;
-                bottom: -10px;
-                animation-duration: ${duration}s;
-                animation-delay: ${delay}s;
-                opacity: 0;
-            `;
+            p.style.cssText = `width: ${size}px; height: ${size}px; left: ${left}%; bottom: -10px; animation-duration: ${duration}s; animation-delay: ${delay}s; opacity: 0;`;
             particleContainer.appendChild(p);
         }
     }
 
-    // 5. Animated Stat Counters
+    // 10. Animated Stat Counters (GSAP-ified)
     const statNumbers = document.querySelectorAll('.stat-number');
-    let statsAnimated = false;
-
-    const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !statsAnimated) {
-                statsAnimated = true;
-                statNumbers.forEach(el => {
-                    const target = parseInt(el.getAttribute('data-target'));
-                    const duration = 1500;
-                    const step = target / (duration / 16);
-                    let current = 0;
-                    const timer = setInterval(() => {
-                        current += step;
-                        if (current >= target) {
-                            current = target;
-                            clearInterval(timer);
-                        }
-                        el.textContent = Math.floor(current) + (target > 100 ? '+' : '');
-                    }, 16);
+    statNumbers.forEach(el => {
+        const target = parseInt(el.getAttribute('data-target'));
+        ScrollTrigger.create({
+            trigger: el,
+            start: "top 90%",
+            onEnter: () => {
+                gsap.to(el, {
+                    innerText: target,
+                    duration: 2,
+                    snap: { innerText: 1 },
+                    onUpdate: function() {
+                        el.innerText = Math.floor(this.targets()[0].innerText) + (target > 100 ? '+' : '');
+                    }
                 });
             }
         });
-    }, { threshold: 0.3 });
-
-    const statsSection = document.getElementById('stats');
-    if (statsSection) statsObserver.observe(statsSection);
-
-    // 5. Generic Modal Helper
-    function openModal(modalEl) {
-        modalEl.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-    
-    function closeModalEl(modalEl) {
-        modalEl.classList.remove('active');
-        document.body.style.overflow = 'auto';
-    }
-
-    // Close on overlay click for all modals
-    document.querySelectorAll('.modal-overlay').forEach(overlay => {
-        overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) {
-                closeModalEl(overlay);
-            }
-        });
     });
 
-    // 6. Video Modal Logic
-    const videoModal = document.getElementById('video-modal');
-    const btnCloseVideo = document.getElementById('btn-close-video');
-    const videoTitle = document.getElementById('video-title');
-    
-    document.querySelectorAll('.video-card').forEach(card => {
-        card.addEventListener('click', () => {
-            const videoName = card.getAttribute('data-video');
-            videoTitle.innerText = videoName;
-            openModal(videoModal);
-        });
-    });
-    
-    if (btnCloseVideo) btnCloseVideo.addEventListener('click', () => closeModalEl(videoModal));
-
-    // 7. Book Class Logic
-    const bookModal = document.getElementById('book-modal');
-    const btnCloseBook = document.getElementById('btn-close-book');
-    const bookClassName = document.getElementById('book-class-name');
-    const bookForm = document.getElementById('book-form');
-    
-    document.querySelectorAll('.btn-book').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const className = btn.getAttribute('data-class');
-            bookClassName.innerText = 'Booking: ' + className;
-            openModal(bookModal);
-        });
-    });
-    
-    if (btnCloseBook) btnCloseBook.addEventListener('click', () => closeModalEl(bookModal));
-    
-    if (bookForm) {
-        bookForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const submitBtn = bookForm.querySelector('button[type="submit"]');
-            submitBtn.innerText = 'BOOKED SECURELY.';
-            submitBtn.style.backgroundColor = '#CCFF00';
-            submitBtn.style.color = '#000';
-            setTimeout(() => {
-                closeModalEl(bookModal);
-                bookForm.reset();
-                submitBtn.innerText = 'Confirm Booking';
-                submitBtn.style.backgroundColor = '';
-                submitBtn.style.color = '';
-            }, 1500);
-        });
-    }
-
-    // 8. Login Modal Logic
-    const loginModal = document.getElementById('login-modal');
-    const btnOpenLogin = document.getElementById('btn-open-login');
-    const btnCloseLogin = document.getElementById('btn-close-login');
-    const loginForm = document.getElementById('login-form');
-    
-    if (btnOpenLogin) btnOpenLogin.addEventListener('click', () => openModal(loginModal));
-    if (btnCloseLogin) btnCloseLogin.addEventListener('click', () => closeModalEl(loginModal));
-    
-    if (loginForm) {
-        loginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const submitBtn = loginForm.querySelector('button[type="submit"]');
-            submitBtn.innerText = 'AUTHENTICATING...';
-            setTimeout(() => {
-                submitBtn.innerText = 'ACCESS GRANTED';
-                submitBtn.style.backgroundColor = '#CCFF00';
-                submitBtn.style.color = '#000';
-                setTimeout(() => {
-                    closeModalEl(loginModal);
-                    loginForm.reset();
-                    submitBtn.innerText = 'Log In';
-                    submitBtn.style.backgroundColor = '';
-                    submitBtn.style.color = '';
-                }, 1000);
-            }, 800);
-        });
-    }
-
-    // 9. Macro Calculator Logic
-    const macroForm = document.getElementById('macro-calculator');
-    const macroResultBox = document.getElementById('macro-result');
-    if (macroForm) {
-        macroForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const weight = parseFloat(document.getElementById('macro-weight').value);
-            const goal = document.getElementById('macro-goal').value;
-            
-            if (weight > 0) {
-                // Base maintenance ~15 kcals per lb for active gym goer
-                let baseCals = weight * 15;
-                let finalCals = baseCals;
-                
-                if (goal === 'cut') finalCals -= 500;
-                else if (goal === 'bulk') finalCals += 500;
-                
-                // Macros
-                let protein = weight; // 1g per lb
-                let fats = weight * 0.4; // 0.4g per lb
-                
-                let proteinCals = protein * 4;
-                let fatCals = fats * 9;
-                
-                let remainingCals = finalCals - (proteinCals + fatCals);
-                let carbs = remainingCals / 4;
-                if (carbs < 0) carbs = 0; // boundary check
-                
-                document.getElementById('val-cals').innerText = Math.round(finalCals);
-                document.getElementById('val-protein').innerText = Math.round(protein) + 'g';
-                document.getElementById('val-carbs').innerText = Math.round(carbs) + 'g';
-                document.getElementById('val-fats').innerText = Math.round(fats) + 'g';
-                
-                macroResultBox.classList.remove('hidden');
-                
-                // Animation effect
-                document.querySelectorAll('.macro-val').forEach(el => {
-                    el.style.transform = 'scale(1.1)';
-                    el.style.color = '#FFFFFF';
-                    setTimeout(() => {
-                        el.style.transform = 'scale(1)';
-                        el.style.color = 'var(--color-volt)';
-                    }, 300);
-                });
-            }
-        });
-    }
-    // 10. Challenge of the Week Form
+    // 11. Challenge Form Helper
     const challengeForm = document.getElementById('challenge-form');
-    const challengeSuccess = document.getElementById('challenge-success');
     if (challengeForm) {
         challengeForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const timeInput = document.getElementById('challenge-time').value.trim();
-            if (timeInput) {
-                challengeSuccess.classList.remove('hidden');
-                challengeForm.style.opacity = '0.4';
-                challengeForm.style.pointerEvents = 'none';
-            }
+            document.getElementById('challenge-success').classList.remove('hidden');
+            challengeForm.style.opacity = '0.4';
+            challengeForm.style.pointerEvents = 'none';
         });
     }
-
 });
